@@ -109,9 +109,12 @@ func Split(c *ui.Context, t *ui.Theme, state *SplitState, minWidth, maxWidth flo
 
 // SplitEmpty 右栏的「未选中」占位：三段式布局在没点左边时右边是空白页，
 // 给一句操作提示比纯白更容易理解。
-func SplitEmpty(c *ui.Context, t *ui.Theme, hint string) {
+//
+// maxWidth 是右栏可用宽度：中文长句即使 Wrap，也必须给它一个确定宽度，
+// 否则按自然宽度测量会单行顶出右栏（窄窗口实测越界 28px）。
+func SplitEmpty(c *ui.Context, t *ui.Theme, hint string, maxWidth float32) {
 	ui.Column(c).Fill().AlignItems(ui.Center).Justify(ui.Center).Children(func() {
-		ui.Text(c, hint).TextColor(t.TextMuted)
+		ui.Text(c, hint).TextColor(t.TextMuted).Wrap().Width(maxWidth).TextAlign(ui.Center)
 	})
 }
 

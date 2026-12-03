@@ -63,7 +63,10 @@ func (a *App) crychicDatetimePage(c *ui.Context, t *ui.Theme) {
 
 	kit.Card(c, t, func() {
 		kit.CardHeader(c, t, "日期 / 时间选择器", "DatePicker · TimePicker · DateTimePicker", nil)
-		ui.Row(c).Gap(16).Children(func() {
+		// CrychicUI 的这三个选择器都是固定宽度且不换行：窄窗口下「会议时间」
+		// 会被挤到卡片外（760px 时文字宽甚至压到 0）。Wrap 让放不下的选择器
+		// 整块流到下一行，选项本身不被裁切。
+		ui.Row(c).Gap(16).Wrap().Children(func() {
 			datetime.DatePicker(c, "到期日", &a.cryPick)
 			datetime.TimePicker(c, "提醒时间", &a.cryPick, datetime.TimePickerOptions{})
 			datetime.DateTimePicker(c, "会议时间", &a.cryMini, datetime.DateTimePickerOptions{})
@@ -72,7 +75,7 @@ func (a *App) crychicDatetimePage(c *ui.Context, t *ui.Theme) {
 
 	kit.Card(c, t, func() {
 		kit.CardHeader(c, t, "日历与时钟", "ui.Calendar · DigitalClock · AnalogClock", nil)
-		ui.Row(c).Gap(24).Children(func() {
+		ui.Row(c).Gap(24).Wrap().Children(func() {
 			// MyGo 原生日历的日期格是纯数字（无障碍标签才是完整日期），
 			// 不像 CrychicUI MiniCalendar 那样在中文 locale 下把「10日」挤成两行。
 			ui.Calendar(c, &a.cryMini)
@@ -92,7 +95,7 @@ func (a *App) crychicDatetimePage(c *ui.Context, t *ui.Theme) {
 				counts[i] = (i*3 + i%4) % 6
 			}
 			datetime.CalendarHeat(c, "提交活跃度", a.cryHeatFrom, counts, datetime.CalendarHeatOptions{})
-			ui.Row(c).Gap(16).AlignItems(ui.Center).Children(func() {
+			ui.Row(c).Gap(16).Wrap().AlignItems(ui.Center).Children(func() {
 				datetime.DateBadge(c, a.cryPick)
 				datetime.DateNav(c, &a.cryNav, datetime.DateNavOptions{})
 				datetime.TimeAgo(c, a.cryHeatFrom, datetime.TimeAgoOptions{})

@@ -165,9 +165,11 @@ func (a *App) clipboardPage(c *ui.Context, t *ui.Theme) {
 					FontSize(t.FontSize - 2).TextColor(t.TextMuted)
 			})
 
-		ui.Row(c).Gap(kit.CardGap).AlignItems(ui.Center).Children(func() {
-			ui.TextInput(c, &d.note.Title).Placeholder("标题").Width(min(320, a.contentWidth(c)*0.5)).Label("笔记标题")
-			ui.Spacer(c).Grow(1)
+		// 一行放不下时按钮自动流到下一行：Spacer 会把按钮组顶出卡片，
+		// 这里改用 Wrap 的流式行（宽度以卡片内边界为准）。
+		ui.Row(c).Gap(kit.CardGap).Wrap().AlignItems(ui.Center).Children(func() {
+			ui.TextInput(c, &d.note.Title).Placeholder("标题").
+				Width(min(320, a.cardInnerWidth(c)*0.55)).Label("笔记标题")
 			if ui.Button(c, "复制笔记").Tooltip("写进系统剪贴板（三种表示）").Clicked() {
 				d.copyNote(redraw)
 			}

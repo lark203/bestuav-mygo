@@ -54,24 +54,28 @@ func (a *App) stacked(c *ui.Context, min float32) bool {
 	return a.contentWidth(c) < min
 }
 
+// cardInnerWidth 卡片内可用宽度。contentWidth 还含卡片左右 padding，
+// 直接拿它判断会让控件顶到卡片边框外（实机截图里「交给系统」「摩卡」就是这样
+// 越界的）——卡片里的控件必须再扣掉两侧 CardPad。
+func (a *App) cardInnerWidth(c *ui.Context) float32 {
+	return max(a.contentWidth(c)-2*kit.CardPad, 200)
+}
+
 // segmentedNaturalWidth 估算一组标签排成原生 Segmented 所需的宽度。
 //
 // 原生 Segmented 不换行，宽度不够时直接把尾部段压到 0（实测设置页「色调」
-// 在 800px 窗口下「摩卡」消失）——所以必须在构建前判断。中文按字号计宽，
-// ASCII 按 0.6 倍粗估，每段再加两侧内边距；宁可高估早一档换行，也不留半截。
-func segmentedNaturalWidth(t *ui.Theme, labels []string) float32 {
-	pad := 2 * t.Space(3)
-	total := float32(0)
+// 在 820px 窗口下「摩卡」被推到卡片外）——所以必须在构建前判断。
+// 标签宽度用上下文的真实文本测量（字号随设置变化，按字符数估会低估），
+// 再加上 MyGo 里每段的 Padding(上下 t.Space(1)、左右 t.Space(3))、
+// Track 的 Padding(t.Space(0.5)) 与段间 Gap(t.Space(0.5))、外框 1px。
+func segmentedNaturalWidth(c *ui.Context, t *ui.Theme, labels []string) float32 {
+	total := t.Space(1) + 2 // Track 左右内边距 + 外框
+	if len(labels) > 1 {
+		total += t.Space(0.5) * float32(len(labels)-1)
+	}
 	for _, s := range labels {
-		w := float32(0)
-		for _, r := range s {
-			if r > 127 {
-				w += t.FontSize
-			} else {
-				w += t.FontSize * 0.6
-			}
-		}
-		total += w + pad
+		w, _ := c.MeasureText(0, ui.Span{Text: s, Size: t.FontSize})
+		total += w + 2*t.Space(3)
 	}
 	return total
 }
@@ -83,8 +87,8 @@ func segmentedNaturalWidth(t *ui.Theme, labels []string) float32 {
 // 选中态用 PrimaryButton 表示，点击直接写回 *selected——与本项目「帧末比对
 // 绑定值再持久化」的机制兼容，不依赖 Changed()。
 func (a *App) responsiveSegmented(c *ui.Context, t *ui.Theme, selected *int, label string, reserve float32, labels ...string) {
-	need := segmentedNaturalWidth(t, labels)
-	if a.contentWidth(c)-reserve >= need {
+	need := segmentedNaturalWidth(c, t, labels)
+	if a.cardInnerWidth(c)-reserve >= need {
 		ui.Segmented(c, selected, labels...).Label(label)
 		return
 	}

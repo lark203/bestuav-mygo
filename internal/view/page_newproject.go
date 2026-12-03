@@ -151,14 +151,14 @@ func (a *App) drainNewProjectEvents(np *newProjectState) {
 // npBasicSection 基本信息表单。
 func npBasicSection(c *ui.Context, t *ui.Theme, a *App, np *newProjectState) {
 	kit.Section(c, t, "基本信息", func() {
-		npTextRow(c, t, "项目名", &np.project, "bestuav-foo（同时作目录名与 Go module 路径）")
-		npTextRow(c, t, "品牌名称", &np.brand, "窗口标题与安装包名，例如「云鹰调度」")
+		npTextRow(a, c, t, "项目名", &np.project, "bestuav-foo（同时作目录名与 Go module 路径）")
+		npTextRow(a, c, t, "品牌名称", &np.brand, "窗口标题与安装包名，例如「云鹰调度」")
 
 		// 生成目录：只填父目录，项目名自动追加在后面（见下方预览），避免用户
 		// 两边都写项目名、拼出 a/b/demo-app/demo-app 这种路径。
 		ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Margin(0, 0, 6, 0).Children(func() {
 			ui.Text(c, "生成目录").Width(kit.SettingsLabelWidth).Shrink(0).SingleLine()
-			ui.TextInput(c, &np.genDir).Width(min(300, a.contentWidth(c)*0.5))
+			ui.TextInput(c, &np.genDir).Width(min(300, a.cardInnerWidth(c)*0.55))
 			if ui.Button(c, "选择…").Clicked() {
 				pickDirectory(a, np.genDir, func(dir string) { np.genDir = dir })
 			}
@@ -169,19 +169,21 @@ func npBasicSection(c *ui.Context, t *ui.Theme, a *App, np *newProjectState) {
 			ui.Text(c, npFinalPath(np)).FontSize(t.FontSize - 2).TextColor(t.TextMuted)
 		})
 
-		npTextRow(c, t, "GitHub 仓库", &np.repo, "owner/repo，例如 lark203/bestuav-foo")
+		npTextRow(a, c, t, "GitHub 仓库", &np.repo, "owner/repo，例如 lark203/bestuav-foo")
 
 		// 项目图标：只接受 PNG。go:embed 与 mygo 的打包链路都按 resources/icon.png 取图，
 		// 换成别的扩展名会在打包时直接失效（而且不报错）。
-		ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Margin(0, 0, 6, 0).Children(func() {
+		ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Children(func() {
 			ui.Text(c, "项目图标").Width(kit.SettingsLabelWidth).Shrink(0).SingleLine()
-			ui.TextInput(c, &np.iconPath).Width(min(300, a.contentWidth(c)*0.5))
+			ui.TextInput(c, &np.iconPath).Width(min(300, a.cardInnerWidth(c)*0.55))
 			if ui.Button(c, "选择…").Clicked() {
 				pickIconFile(a, np.iconPath, func(p string) { np.iconPath = p })
 			}
-			ui.Text(c, "仅 PNG，建议 1024×1024；留空用默认图标").
-				TextColor(t.TextMuted).FontSize(t.FontSize-2).Margin(8, 0, 0, 0)
 		})
+		// 提示单独一行：和输入框、按钮挤在同一行时，窄窗口下会被顶出卡片。
+		ui.Text(c, "仅 PNG，建议 1024×1024；留空用默认图标").
+			TextColor(t.TextMuted).FontSize(t.FontSize-2).
+			Margin(0, 0, 6, kit.SettingsLabelWidth+kit.RowGap)
 
 		// 应用标识：默认跟着项目名推导；一旦用户改过就地固定，不再被覆盖。
 		derived := deriveIdentifier(np.project)
@@ -193,15 +195,16 @@ func npBasicSection(c *ui.Context, t *ui.Theme, a *App, np *newProjectState) {
 				np.lastDerived = derived
 			}
 		}
-		ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Margin(0, 0, 6, 0).Children(func() {
+		ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Children(func() {
 			ui.Text(c, "应用标识").Width(kit.SettingsLabelWidth).Shrink(0).SingleLine()
-			ui.TextInput(c, &np.ident).Width(260)
-			hint := "按项目名自动推导"
-			if np.identTouched {
-				hint = "已手动指定"
-			}
-			ui.Text(c, hint).TextColor(t.TextMuted).FontSize(t.FontSize-2).Margin(8, 0, 0, 0)
+			ui.TextInput(c, &np.ident).Width(min(260, a.cardInnerWidth(c)*0.55))
 		})
+		hint := "按项目名自动推导"
+		if np.identTouched {
+			hint = "已手动指定"
+		}
+		ui.Text(c, hint).TextColor(t.TextMuted).FontSize(t.FontSize-2).
+			Margin(0, 0, 6, kit.SettingsLabelWidth+kit.RowGap)
 	})
 }
 
@@ -350,12 +353,14 @@ func npResultSection(c *ui.Context, t *ui.Theme, a *App, np *newProjectState) {
 }
 
 // npTextRow 一行「标签 + 输入框 + 提示」。
-func npTextRow(c *ui.Context, t *ui.Theme, label string, bound *string, hint string) {
-	ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Margin(0, 0, 6, 0).Children(func() {
+func npTextRow(a *App, c *ui.Context, t *ui.Theme, label string, bound *string, hint string) {
+	ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Children(func() {
 		ui.Text(c, label).Width(kit.SettingsLabelWidth).Shrink(0).SingleLine()
-		ui.TextInput(c, bound).Width(260)
-		ui.Text(c, hint).TextColor(t.TextMuted).FontSize(t.FontSize-2).Margin(8, 0, 0, 0)
+		ui.TextInput(c, bound).Width(min(260, a.cardInnerWidth(c)*0.55))
 	})
+	// 提示独占一行：窄窗口下挤在输入框右侧会越出卡片。
+	ui.Text(c, hint).TextColor(t.TextMuted).FontSize(t.FontSize-2).
+		Margin(0, 0, 6, kit.SettingsLabelWidth+kit.RowGap)
 }
 
 // startNewProject 在后台跑生成流程。

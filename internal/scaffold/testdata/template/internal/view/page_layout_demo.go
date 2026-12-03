@@ -101,7 +101,10 @@ func (a *App) layoutSplitPage(c *ui.Context, t *ui.Theme) {
 		})
 	}, func() {
 		if a.demoSel <= 0 || a.demoSel > len(demoLayoutItems) {
-			shell.SplitEmpty(c, t, "从左侧选择一个项目，右侧展示详情")
+			// 右栏可用宽度 = 内容区 - 左栏 - 分隔手柄；给占位文字一个确定宽度
+			// 才能让它换行，窄窗口里不会顶出页面。
+			rightWidth := max(a.contentWidth(c)-a.split.Width-16, 120)
+			shell.SplitEmpty(c, t, "从左侧选择一个项目，右侧展示详情", rightWidth)
 			return
 		}
 		p := demoLayoutItems[a.demoSel-1]

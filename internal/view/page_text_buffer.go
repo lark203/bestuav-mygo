@@ -226,7 +226,8 @@ func (a *App) textBufferPage(c *ui.Context, t *ui.Theme) {
 			})
 
 		// 工具条：编辑操作都在这里，每个按钮都把真实耗时写进下面的状态行。
-		ui.Row(c).Gap(kit.CardGap).AlignItems(ui.Center).Children(func() {
+		// 工具条按钮多，窄窗口下要流式换行；Spacer 会把末尾按钮顶出卡片。
+		ui.Row(c).Gap(kit.CardGap).Wrap().AlignItems(ui.Center).Children(func() {
 			if ui.Button(c, "中间插一行").Tooltip("在文档正中间插入一行并记录耗时").Clicked() {
 				d.insertMiddle()
 			}
@@ -243,7 +244,6 @@ func (a *App) textBufferPage(c *ui.Context, t *ui.Theme) {
 			if ui.Button(c, "跳转").Clicked() {
 				d.jump()
 			}
-			ui.Spacer(c).Grow(1)
 			if ui.Button(c, "重建文档").Clicked() {
 				// 换掉页面状态里的文档：下一帧起就是新的（本帧继续用旧对象画完）。
 				d = a.resetTbState()
