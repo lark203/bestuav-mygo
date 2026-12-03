@@ -229,6 +229,8 @@ type App struct {
 	// 原生组件补充页的状态
 	demoColor   ui.Color
 	demoAirport string
+	// 组合框演示页的状态
+	demoComboModel, demoComboPilot, demoComboStatus string
 	// split 主从示例的左栏宽度：拖动分隔线后跨帧保留。
 	split        shell.SplitState
 	demoCollapse bool
@@ -346,6 +348,10 @@ func newApp(s *settings.Settings) *App {
 		// 原生组件补充页初始值
 		demoColor:   ui.Hex("#2979FF"),
 		demoAirport: "上海浦东",
+		// 组合框演示页初始值
+		demoComboModel:  "复合翼",
+		demoComboPilot:  "张伟",
+		demoComboStatus: "飞行中",
 		// CrychicUI 对照页初始数据
 		cryHeatFrom: time.Date(2026, 3, 1, 0, 0, 0, 0, time.Local),
 		cryPick:     time.Now(),
