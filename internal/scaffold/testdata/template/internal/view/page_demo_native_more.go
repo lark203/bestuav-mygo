@@ -29,7 +29,7 @@ func (a *App) nativeMoreDemoPage(c *ui.Context, t *ui.Theme) {
 	kit.Card(c, t, func() {
 		kit.CardHeader(c, t, "自动补全", "ui.Autocomplete：输入即筛选候选，方向键 + 回车选中", nil)
 		demoRow(c, t, "起飞机场", "试试输入「浦」或「深」，候选按前缀优先排序", func() {
-			ui.Autocomplete(c, &a.demoAirport, demoAirports).Label("起飞机场").Width(320)
+			ui.Autocomplete(c, &a.demoAirport, demoAirports).Label("起飞机场").Width(min(320, a.contentWidth(c)*0.6))
 			ui.Text(c, fmt.Sprintf("当前值：%s", a.demoAirport)).TextColor(t.TextMuted)
 		})
 	})

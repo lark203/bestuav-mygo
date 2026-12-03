@@ -64,7 +64,7 @@ func (a *App) markdownChatPage(c *ui.Context, t *ui.Theme) {
 	kit.Card(c, t, func() {
 		kit.CardHeader(c, t, "Markdown 聊天",
 			"官方 examples/markdown-chat 移植：代码块 / 表格 / 公式 / 任务列表，可按不同粒度流式呈现", func() {
-				ui.Segmented(c, &a.chatReveal, chatRevealNames...).Label("流式单位")
+				a.responsiveSegmented(c, t, &a.chatReveal, "流式单位", 0, chatRevealNames...)
 			})
 
 		// 固定高度的会话区：页面整体是可滚动的，而输入框与列表需要确定的边界。

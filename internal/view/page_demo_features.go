@@ -44,7 +44,7 @@ func (a *App) confettiDemoPage(c *ui.Context, t *ui.Theme) {
 		})
 	})
 
-	kit.RowGrid(c, 2, func() {
+	kit.RowGrid(c, a.columnsFor(c, 280, 2), func() {
 		kit.Card(c, t, func() {
 			kit.CardHeader(c, t, "在业务里怎么用", "两行代码", nil)
 			ui.Text(c, "a.celebrate(3)          // 任务完成时撒 3 团").Selectable().

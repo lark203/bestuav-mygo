@@ -166,7 +166,7 @@ func (a *App) clipboardPage(c *ui.Context, t *ui.Theme) {
 			})
 
 		ui.Row(c).Gap(kit.CardGap).AlignItems(ui.Center).Children(func() {
-			ui.TextInput(c, &d.note.Title).Placeholder("标题").Width(320).Label("笔记标题")
+			ui.TextInput(c, &d.note.Title).Placeholder("标题").Width(min(320, a.contentWidth(c)*0.5)).Label("笔记标题")
 			ui.Spacer(c).Grow(1)
 			if ui.Button(c, "复制笔记").Tooltip("写进系统剪贴板（三种表示）").Clicked() {
 				d.copyNote(redraw)
@@ -184,7 +184,7 @@ func (a *App) clipboardPage(c *ui.Context, t *ui.Theme) {
 		opts := transfer.DropOptions{Formats: []transfer.Format{
 			cbNoteFormat, transfer.Text, transfer.FileList, transfer.URIList,
 		}}
-		kit.RowGrid(c, 2, func() {
+		kit.RowGrid(c, a.columnsFor(c, 280, 2), func() {
 			ui.Box(c).Padding(14).Border(1, t.Border).Radius(kit.CardRadius).
 				DragDataFrom(func() transfer.Data { return d.data(redraw) }).
 				Children(func() {

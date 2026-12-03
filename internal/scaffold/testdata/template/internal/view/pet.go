@@ -245,9 +245,9 @@ func (a *App) petSection(c *ui.Context, t *ui.Theme) {
 	if pet.NormalizeSkin(a.settings.PetSkin) == settings.PetSkinDog {
 		skinIdx = 1
 	}
-	ui.Row(c).Gap(12).AlignItems(ui.Center).Children(func() {
+	ui.Row(c).Gap(12).Wrap().AlignItems(ui.Center).Children(func() {
 		ui.Text(c, "皮肤").Width(72).Shrink(0).TextColor(t.TextMuted)
-		ui.Segmented(c, &skinIdx, "小猫", "小狗")
+		a.responsiveSegmented(c, t, &skinIdx, "皮肤", 72+12, "小猫", "小狗")
 	})
 	if got := []string{settings.PetSkinCat, settings.PetSkinDog}[skinIdx]; got != a.settings.PetSkin {
 		a.settings.PetSkin = got

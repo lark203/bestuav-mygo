@@ -43,21 +43,23 @@ func (a *App) settingsPage(c *ui.Context, t *ui.Theme) {
 		if general {
 			// ===== 外观 =====
 			kit.Section(c, t, "外观", func() {
-				settingRow(c, t, "主题", func() {
-					ui.Segmented(c, &a.themeIdx, "跟随系统", "浅色", "深色")
+				a.settingRow(c, t, "主题", func() {
+					a.responsiveSegmented(c, t, &a.themeIdx, "主题", 0, "跟随系统", "浅色", "深色")
 				})
 				// 配色 = 强调色系：不影响明暗与背景，只换选中态/主按钮/图标等语义色。
-				settingRow(c, t, "配色", func() {
-					ui.Segmented(c, &a.paletteIdx, paletteLabels()...)
+				a.settingRow(c, t, "配色", func() {
+					a.responsiveSegmented(c, t, &a.paletteIdx, "配色", 0, paletteLabels()...)
 				})
 				// 色调 = 背景与控件面：不影响强调色，可和配色自由组合。
-				settingRow(c, t, "色调", func() {
-					ui.Segmented(c, &a.toneIdx, toneLabels()...)
+				a.settingRow(c, t, "色调", func() {
+					a.responsiveSegmented(c, t, &a.toneIdx, "色调", 0, toneLabels()...)
 				})
-				settingRow(c, t, "字体大小", func() {
-					ui.Slider(c, &a.fontSize, 11, 20).Width(220)
-					ui.Text(c, fmt.Sprintf("%.0f px", math.Round(a.fontSize))).
-						TextColor(t.TextMuted).Padding(8, 0, 0, 0)
+				a.settingRow(c, t, "字体大小", func() {
+					ui.Row(c).Gap(8).Wrap().AlignItems(ui.Center).Children(func() {
+						ui.Slider(c, &a.fontSize, 11, 20).Width(min(220, a.contentWidth(c)*0.5))
+						ui.Text(c, fmt.Sprintf("%.0f px", math.Round(a.fontSize))).
+							TextColor(t.TextMuted)
+					})
 				})
 			})
 
@@ -107,7 +109,7 @@ func (a *App) settingsPage(c *ui.Context, t *ui.Theme) {
 					TextColor(t.TextMuted).FontSize(t.FontSize-2).Padding(6, 0, 0, 0)
 
 				// 页面缓存：闲置多久销毁（对应 javafx 版的 idleTime）
-				settingRow(c, t, "页面缓存", func() {
+				a.settingRow(c, t, "页面缓存", func() {
 					ui.Stepper(c, &a.pageIdle, 0, settings.MaxPageIdleMinutes, 5)
 					hint := fmt.Sprintf("闲置 %d 分钟后销毁缓存页面", int(math.Round(a.pageIdle)))
 					if int(math.Round(a.pageIdle)) == 0 {
@@ -517,7 +519,7 @@ func (a *App) backgroundSection(c *ui.Context, t *ui.Theme) {
 		}
 
 		// 菜单区 / 内容区不透明度
-		settingRow(c, t, "菜单区", func() {
+		a.settingRow(c, t, "菜单区", func() {
 			sl := ui.Slider(c, &a.menuOpacity, settings.MinOpacity, settings.MaxOpacity).Width(220)
 			if !hasBg {
 				sl.Disabled(true)
@@ -525,7 +527,7 @@ func (a *App) backgroundSection(c *ui.Context, t *ui.Theme) {
 			ui.Text(c, fmt.Sprintf("%.0f%%", a.menuOpacity*100)).
 				TextColor(t.TextMuted).Padding(8, 0, 0, 0)
 		})
-		settingRow(c, t, "内容区", func() {
+		a.settingRow(c, t, "内容区", func() {
 			sl := ui.Slider(c, &a.contentOpacity, settings.MinOpacity, settings.MaxOpacity).Width(220)
 			if !hasBg {
 				sl.Disabled(true)
@@ -543,7 +545,17 @@ func (a *App) backgroundSection(c *ui.Context, t *ui.Theme) {
 }
 
 // settingRow 一行「标签 + 控件」的布局（标签宽度取全局规格，保证多行对齐）。
-func settingRow(c *ui.Context, t *ui.Theme, label string, fn func()) {
+//
+// 窄窗口下上下堆叠：标签独占一行，控件换行到下一行占满宽度。这样控件里的
+// Wrap 按钮组有足够空间展开，不会被 90px 标签列挤成半截（见 responsive.go）。
+func (a *App) settingRow(c *ui.Context, t *ui.Theme, label string, fn func()) {
+	if a.stacked(c, 620) {
+		ui.Column(c).Gap(4).Children(func() {
+			ui.Text(c, label).FontSize(t.FontSize - 2).TextColor(t.TextMuted).SingleLine()
+			fn()
+		})
+		return
+	}
 	ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Children(func() {
 		ui.Text(c, label).Width(kit.SettingsLabelWidth).Shrink(0).SingleLine()
 		fn()

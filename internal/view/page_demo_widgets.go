@@ -65,7 +65,7 @@ func (a *App) buttonsDemoPage(c *ui.Context, t *ui.Theme) {
 
 // inputsDemoPage 输入类控件。
 func (a *App) inputsDemoPage(c *ui.Context, t *ui.Theme) {
-	kit.RowGrid(c, 2, func() {
+	kit.RowGrid(c, a.columnsFor(c, 280, 2), func() {
 		kit.Card(c, t, func() {
 			kit.CardHeader(c, t, "文本输入", "ui.TextInput / ui.TextArea", nil)
 			ui.Field(c, "名称", func() {
@@ -154,7 +154,7 @@ var demoLicenses = []demoLicense{
 
 // cardDemoPage 卡片类布局：三张卡等宽栅格。
 func (a *App) cardDemoPage(c *ui.Context, t *ui.Theme) {
-	kit.RowGrid(c, 3, func() {
+	kit.RowGrid(c, a.columnsFor(c, 240, 3), func() {
 		kit.Card(c, t, func() {
 			kit.CardHeader(c, t, "基础卡片", "圆角 10 + 1px 边框 + 表面色", nil)
 			ui.Text(c, "所有页面的区块都用这套：背景随主题走，设置背景图后自动半透明，不遮挡壁纸。").
@@ -196,10 +196,10 @@ func (a *App) tabsDemoPage(c *ui.Context, t *ui.Theme) {
 		}
 	})
 
-	kit.RowGrid(c, 2, func() {
+	kit.RowGrid(c, a.columnsFor(c, 280, 2), func() {
 		kit.Card(c, t, func() {
 			kit.CardHeader(c, t, "分段控件", "ui.Segmented：三选一", nil)
-			ui.Segmented(c, &a.demoSeg, "全部", "运行中", "已归档")
+			a.responsiveSegmented(c, t, &a.demoSeg, "分段控件", 0, "全部", "运行中", "已归档")
 		})
 		kit.Card(c, t, func() {
 			kit.CardHeader(c, t, "折叠面板", "ui.Collapsible / Accordion", nil)

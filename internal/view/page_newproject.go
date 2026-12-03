@@ -158,7 +158,7 @@ func npBasicSection(c *ui.Context, t *ui.Theme, a *App, np *newProjectState) {
 		// 两边都写项目名、拼出 a/b/demo-app/demo-app 这种路径。
 		ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Margin(0, 0, 6, 0).Children(func() {
 			ui.Text(c, "生成目录").Width(kit.SettingsLabelWidth).Shrink(0).SingleLine()
-			ui.TextInput(c, &np.genDir).Width(300)
+			ui.TextInput(c, &np.genDir).Width(min(300, a.contentWidth(c)*0.5))
 			if ui.Button(c, "选择…").Clicked() {
 				pickDirectory(a, np.genDir, func(dir string) { np.genDir = dir })
 			}
@@ -175,7 +175,7 @@ func npBasicSection(c *ui.Context, t *ui.Theme, a *App, np *newProjectState) {
 		// 换成别的扩展名会在打包时直接失效（而且不报错）。
 		ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Center).Margin(0, 0, 6, 0).Children(func() {
 			ui.Text(c, "项目图标").Width(kit.SettingsLabelWidth).Shrink(0).SingleLine()
-			ui.TextInput(c, &np.iconPath).Width(300)
+			ui.TextInput(c, &np.iconPath).Width(min(300, a.contentWidth(c)*0.5))
 			if ui.Button(c, "选择…").Clicked() {
 				pickIconFile(a, np.iconPath, func(p string) { np.iconPath = p })
 			}

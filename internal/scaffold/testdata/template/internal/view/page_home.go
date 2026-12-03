@@ -116,7 +116,7 @@ func (a *App) homePage(c *ui.Context, t *ui.Theme) {
 
 	// ---- KPI 四卡 ----
 	// 用栅格而不是 Row+Grow：四张卡严格等宽（内容长度不影响列宽），同一行等高。
-	kit.RowGrid(c, 4, func() {
+	kit.RowGrid(c, a.columnsFor(c, 200, 4), func() {
 		for _, k := range a.homeKPIs() {
 			kit.CountingKPICard(c, t, k.icon, k.label, k.value, k.format, a.kpiStart, k.delta, k.up)
 		}
@@ -157,7 +157,7 @@ func (a *App) homePage(c *ui.Context, t *ui.Theme) {
 			})
 			kit.Card(c, t, func() {
 				kit.CardHeader(c, t, "快捷入口", "", nil)
-				ui.Grid(c).Columns(2).Gap(10).Children(func() {
+				ui.Grid(c).Columns(a.columnsFor(c, 140, 2)).Gap(10).Children(func() {
 					a.quickTile(c, t, "异步任务", icons.Bolt, func() { a.page = "task" })
 					a.quickTile(c, t, "生成 license", icons.FileKey, func() { a.page = "gen-license" })
 					a.quickTile(c, t, "基本信息", icons.User, func() {

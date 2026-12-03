@@ -43,7 +43,7 @@ func (a *App) welcomePage(c *ui.Context, t *ui.Theme) {
 		})
 
 		// ---- 三步上手指引 ----
-		kit.RowGrid(c, 3, func() {
+		kit.RowGrid(c, a.columnsFor(c, 240, 3), func() {
 			welcomeStep(c, t, "01", "加业务页面",
 				"菜单与页面只在一张表里注册：internal/view/registry.go。",
 				"写好页面函数，再登记一条 navItem，侧栏、页头标题、页面分发会一起生效。")

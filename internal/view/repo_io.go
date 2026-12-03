@@ -238,7 +238,7 @@ func (a *App) repoSection(c *ui.Context, t *ui.Theme) {
 		for i, k := range repo.Kinds {
 			labels[i] = repo.KindLabel(k)
 		}
-		ui.Segmented(c, &kindIdx, labels...)
+		a.responsiveSegmented(c, t, &kindIdx, "平台", 90+12, labels...)
 	})
 	if got := string(repo.Kinds[kindIdx]); got != a.settings.RepoKind {
 		a.settings.RepoKind = got
@@ -286,7 +286,7 @@ func (a *App) repoSection(c *ui.Context, t *ui.Theme) {
 
 // repoField 一行「标签 + 控件」，标签宽度与设置页其它行一致。
 func repoField(c *ui.Context, t *ui.Theme, label string, body func()) {
-	ui.Row(c).Gap(12).AlignItems(ui.Center).Children(func() {
+	ui.Row(c).Gap(12).Wrap().AlignItems(ui.Center).Children(func() {
 		ui.Text(c, label).Width(90).Shrink(0).TextColor(t.TextMuted)
 		body()
 	})

@@ -93,7 +93,7 @@ func (a *App) codeEditorPage(c *ui.Context, t *ui.Theme) {
 			"语法高亮 · 括号匹配 · 单词补全 · 悬停 · TODO 诊断 · 行号槽里的变更标记", func() {
 				// 只放两个全局开关：diff 专用的（布局、行内粒度）放到差异视图上方的细条里，
 				// 否则标题行会被挤窄、说明文字被迫折成两行。
-				ui.Segmented(c, &ce.page, "编辑器", "变更").Label("视图")
+				a.responsiveSegmented(c, t, &ce.page, "视图", 0, "编辑器", "变更")
 				ui.Text(c, "软换行").FontSize(t.FontSize - 2).TextColor(t.TextMuted)
 				ui.Switch(c, &ce.wrap).Label("软换行")
 			})
@@ -185,7 +185,7 @@ func (a *App) codeDiffBody(c *ui.Context, t *ui.Theme, f *codeFile) {
 	}
 	// 差异视图专用的两个开关，放在视图正上方的细条里（与编辑器页的差别只在这里）。
 	ui.Row(c).Gap(12).Padding(4, 12).AlignItems(ui.Center).Children(func() {
-		ui.Segmented(c, &ce.layout, "并排", "统一").Label("差异布局")
+		a.responsiveSegmented(c, t, &ce.layout, "差异布局", 0, "并排", "统一")
 		ui.Select(c, &ce.inline, []string{"词", "字符", "关"}).Label("行内差异")
 	})
 	editor.DiffView(c, d).Grow(1).FillWidth()

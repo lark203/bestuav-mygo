@@ -38,7 +38,7 @@ func (a *App) nativeWidgetsDemoPage(c *ui.Context, t *ui.Theme) {
 		})
 		demoRow(c, t, "机号标签", "ui.TokenField：回车或逗号添加，点 × 移除，支持候选", func() {
 			ui.TokenField(c, &a.demoTokens, []string{"UAV-001", "UAV-002", "UAV-007", "UAV-012", "UAV-015"}).
-				Label("机号标签").Width(320)
+				Label("机号标签").Width(min(320, a.contentWidth(c)*0.6))
 		})
 	})
 
@@ -57,7 +57,7 @@ func (a *App) nativeWidgetsDemoPage(c *ui.Context, t *ui.Theme) {
 			})
 		})
 		demoRow(c, t, "飞行高度区间", "ui.RangeSlider：双滑块，步长 10 米", func() {
-			ui.RangeSlider(c, &a.demoAltLow, &a.demoAltHigh, 0, 500, 10).Label("飞行高度区间").Width(320)
+			ui.RangeSlider(c, &a.demoAltLow, &a.demoAltHigh, 0, 500, 10).Label("飞行高度区间").Width(min(320, a.contentWidth(c)*0.6))
 			ui.Text(c, fmt.Sprintf("%.0f – %.0f m", a.demoAltLow, a.demoAltHigh)).TextColor(t.TextMuted)
 		})
 	})

@@ -38,10 +38,10 @@ func (a *App) loadingDemoPage(c *ui.Context, t *ui.Theme) {
 				ui.Checkbox(c, &a.loadingPaused, "暂停动画")
 			})
 		ui.Row(c).Wrap().Gap(kit.CardGap).AlignItems(ui.Center).Children(func() {
-			ui.Segmented(c, &a.loadingSize, "16", "24", "32", "48").Label("尺寸")
-			ui.Segmented(c, &a.loadingColor, "正文", "强调", "次要").Label("颜色")
-			ui.Segmented(c, &a.loadingEasing, loadingEasings[:]...).Label("缓动")
-			ui.Segmented(c, &a.loadingCap, loadingCaps[:]...).Label("端点")
+			a.responsiveSegmented(c, t, &a.loadingSize, "尺寸", 0, "16", "24", "32", "48")
+			a.responsiveSegmented(c, t, &a.loadingColor, "颜色", 0, "正文", "强调", "次要")
+			a.responsiveSegmented(c, t, &a.loadingEasing, "缓动", 0, loadingEasings[:]...)
+			a.responsiveSegmented(c, t, &a.loadingCap, "端点", 0, loadingCaps[:]...)
 		})
 	})
 

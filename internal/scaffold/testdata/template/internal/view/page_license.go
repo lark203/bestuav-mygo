@@ -127,9 +127,21 @@ func selectedFeatures(m map[string]bool) []string {
 
 // licensePage 生成 license 页。
 func (a *App) licensePage(c *ui.Context, t *ui.Theme) {
-	ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Start).Children(func() {
+	// 窄窗口上下堆叠：左列固定 460 会把右列挤到 0（实测 760px 窗口下
+	// 「复制」按钮被裁掉）。流式：<700 内容区时改 Column，表单在上结果在下。
+	outer := func() ui.Element {
+		if a.stacked(c, 700) {
+			return ui.Column(c).Gap(kit.RowGap)
+		}
+		return ui.Row(c).Gap(kit.RowGap).AlignItems(ui.Start)
+	}
+	outer().Children(func() {
 		// ---- 左：表单 ----
-		ui.Column(c).Width(460).Shrink(0).Children(func() {
+		formCol := ui.Column(c).Shrink(0)
+		if !a.stacked(c, 700) {
+			formCol = formCol.Width(460)
+		}
+		formCol.Children(func() {
 			kit.Card(c, t, func() {
 				kit.CardHeader(c, t, "授权信息", "填写后点击生成，凭证可离线校验", nil)
 
