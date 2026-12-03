@@ -221,6 +221,11 @@ type App struct {
 	demoTable               ui.ListState
 	demoSel                 int
 	demoTab, demoSeg        int
+	// 原生组件演示页的状态
+	demoCrumb                     int
+	demoTokens                    []string
+	demoFleetGroup, demoFleetTeam bool
+	demoAltLow, demoAltHigh       float64
 	// split 主从示例的左栏宽度：拖动分隔线后跨帧保留。
 	split        shell.SplitState
 	demoCollapse bool
@@ -328,6 +333,13 @@ func newApp(s *settings.Settings) *App {
 		demoStep:   4,
 		demoSel:    -1,
 		vlistSel:   -1,
+		// 原生组件演示页初始值（机队树默认展开，便于一眼看到层级）
+		demoCrumb:      2,
+		demoTokens:     []string{"UAV-001", "UAV-007"},
+		demoFleetGroup: true,
+		demoFleetTeam:  true,
+		demoAltLow:     60,
+		demoAltHigh:    320,
 		// CrychicUI 对照页初始数据
 		cryHeatFrom: time.Date(2026, 3, 1, 0, 0, 0, 0, time.Local),
 		cryPick:     time.Now(),

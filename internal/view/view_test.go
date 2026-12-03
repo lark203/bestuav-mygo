@@ -417,6 +417,7 @@ func TestDemoPages(t *testing.T) {
 		{"comp-table", []string{"表格", "授权对象", "L-1001"}},
 		{"comp-card", []string{"基础卡片", "带头像", "指标卡"}},
 		{"comp-tabs", []string{"标签页", "分段控件", "折叠面板"}},
+		{"comp-native", []string{"状态指示", "电量 / 载重 / 电机温度", "导航与标签", "任务路径", "机号标签", "机队层级", "飞行高度区间"}},
 		{"fn-confetti", []string{"彩带庆祝", "撒一把"}},
 		{"fn-chart", []string{"实时吞吐", "授权校验"}},
 		{"fn-todo", []string{"待办清单", "添加"}},
