@@ -226,6 +226,9 @@ type App struct {
 	demoTokens                    []string
 	demoFleetGroup, demoFleetTeam bool
 	demoAltLow, demoAltHigh       float64
+	// 原生组件补充页的状态
+	demoColor   ui.Color
+	demoAirport string
 	// split 主从示例的左栏宽度：拖动分隔线后跨帧保留。
 	split        shell.SplitState
 	demoCollapse bool
@@ -340,6 +343,9 @@ func newApp(s *settings.Settings) *App {
 		demoFleetTeam:  true,
 		demoAltLow:     60,
 		demoAltHigh:    320,
+		// 原生组件补充页初始值
+		demoColor:   ui.Hex("#2979FF"),
+		demoAirport: "上海浦东",
 		// CrychicUI 对照页初始数据
 		cryHeatFrom: time.Date(2026, 3, 1, 0, 0, 0, 0, time.Local),
 		cryPick:     time.Now(),

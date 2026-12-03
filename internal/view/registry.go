@@ -108,6 +108,7 @@ func navRegistry() []navGroup {
 			{id: "comp-card", label: "卡片组件", icon: icons.IdCard, build: (*App).cardDemoPage},
 			{id: "comp-tabs", label: "标签页组件", icon: icons.Panel, build: (*App).tabsDemoPage},
 			{id: "comp-native", label: "原生组件", icon: icons.Cpu, build: (*App).nativeWidgetsDemoPage},
+			{id: "comp-native-more", label: "颜色与补全", icon: icons.Sparkles, build: (*App).nativeMoreDemoPage},
 		}},
 
 		{title: "布局示例", items: []navItem{
