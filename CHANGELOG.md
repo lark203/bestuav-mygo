@@ -4,6 +4,13 @@
 > `update-<target>.json` 的 `notes`，并显示在客户端「发现新版本」弹窗里。
 > **发版前必须为新版本加一段**——文件存在但找不到对应段落时，构建会直接报错失败。
 
+## 0.1.16
+
+- 依赖升级：MyGo `0.8.3 → 0.11.1`（跨 0.9/0.10/0.11 三个版本）、CrychicUI 最新快照、
+  `modernc.org/sqlite 1.64`，`x/net` / `x/crypto` / `x/text` 及 modernc 系列同步更新；
+  项目用的是 `modernc.org/sqlite` 纯 Go 驱动，不依赖 MyGo 的 sqlite 插件，故 0.9.0 的
+  sqlite 插件 breaking change 不影响本仓库；`go build` / `go vet` / `go test ./...` 全绿。
+
 ## 0.1.15
 
 - 依赖升级：MyGo `0.7.4 → 0.8.3`、CrychicUI 最新快照、`modernc.org/sqlite 1.62`，
