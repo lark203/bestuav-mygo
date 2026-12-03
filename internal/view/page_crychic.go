@@ -1,8 +1,6 @@
 package view
 
 import (
-	"time"
-
 	"github.com/ELY-Open-Source/CrychicUI/code"
 	"github.com/ELY-Open-Source/CrychicUI/datetime"
 	"github.com/egoist/mygo/ui"
@@ -73,11 +71,11 @@ func (a *App) crychicDatetimePage(c *ui.Context, t *ui.Theme) {
 	})
 
 	kit.Card(c, t, func() {
-		kit.CardHeader(c, t, "日历与时钟", "MiniCalendar · DigitalClock · AnalogClock", nil)
+		kit.CardHeader(c, t, "日历与时钟", "ui.Calendar · DigitalClock · AnalogClock", nil)
 		ui.Row(c).Gap(24).Children(func() {
-			datetime.MiniCalendar(c, &a.cryMini,
-				[]time.Time{a.cryMini.AddDate(0, 0, 2), a.cryMini.AddDate(0, 0, 5), a.cryMini.AddDate(0, 0, -4)},
-				datetime.MiniCalendarOptions{})
+			// MyGo 原生日历的日期格是纯数字（无障碍标签才是完整日期），
+			// 不像 CrychicUI MiniCalendar 那样在中文 locale 下把「10日」挤成两行。
+			ui.Calendar(c, &a.cryMini)
 			ui.Column(c).Gap(16).Children(func() {
 				datetime.DigitalClock(c, datetime.DigitalClockOptions{Seconds: true})
 				datetime.AnalogClock(c, datetime.AnalogClockOptions{})
